@@ -1,15 +1,18 @@
 server:
   port: 8761
+
+eureka:
   client:
     register-with-eureka: false
     fetch-registry: false
     service-url:
       defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/
+
 management:
   endpoints:
     web:
       exposure:
         include: health, info
-    metrics:
-      tags:
-        application: ${spring.application.name}
+  metrics:
+    tags:
+      application: ${spring.application.name}
